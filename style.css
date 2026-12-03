@@ -694,7 +694,7 @@ main {
 .hero-slider {
   position: relative;
   width: 100%;
-  max-width: 1260px;
+  max-width: 1460px;
   margin: 0 auto;
 }
 
@@ -2017,7 +2017,7 @@ HERO ARROWS
   }
 
   .hero-section {
-      padding: 12px;
+      padding: 12px 8px 0;
   }
 
   .hero-media {
