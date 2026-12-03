@@ -142,6 +142,18 @@ let heroPreviewStarted = false;
 let heroAutoSlideTimer = null;
 const HERO_AUTO_SLIDE_DELAY = 8000;
 
+function resolvePreviewVideoUrl(url) {
+    if (!url || typeof url !== "string") return "";
+    const trimmed = url.trim();
+    if (trimmed.includes("drive.google.com") || trimmed.includes("docs.google.com")) {
+        const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/) || trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (idMatch && idMatch[1]) {
+            return `/api/stream/drive?id=${encodeURIComponent(idMatch[1])}`;
+        }
+    }
+    return trimmed;
+}
+
 function initHeroTrack() {
     if (!heroTrack) return;
     heroTrack.innerHTML = "";
@@ -159,9 +171,10 @@ function initHeroTrack() {
             handleHeroAction(item);
         });
         
+        const heroVideoSrc = resolvePreviewVideoUrl(item.video);
         slide.innerHTML = `
             <img class="hero-poster" src="${item.poster}" alt="${escapeHtml(item.title)}">
-            ${item.video ? `<video class="hero-video" src="${item.video}" muted playsinline preload="metadata"></video>` : ""}
+            ${heroVideoSrc ? `<video class="hero-video" src="${heroVideoSrc}" muted playsinline preload="metadata"></video>` : ""}
             <div class="hero-gradient"></div>
             <div class="hero-content">
                 <p class="hero-kicker">${item.isComingSoon ? 'COMING SOON' : 'FEATURED'}</p>
@@ -524,7 +537,7 @@ function createMediaCard(item) {
                 loading="lazy"
             >
 
-            ${(item.video || item.audio) ? `<video class="card-hover-video" src="${item.video || item.audio}" muted loop playsinline preload="metadata"></video>` : ''}
+            ${(item.video || item.audio) ? `<video class="card-hover-video" src="${resolvePreviewVideoUrl(item.video || item.audio)}" muted loop playsinline preload="metadata"></video>` : ''}
 
             <div class="card-overlay">
 
@@ -1791,7 +1804,7 @@ function renderComingSoonSlider(items, settings) {
             }
         }
         
-        const videoUrl = (item.video || "").trim();
+        const videoUrl = resolvePreviewVideoUrl(item.video || "");
         const hasVideo = Boolean(videoUrl);
 
         // Direct video files can play native HTML5 hover previews
@@ -1800,6 +1813,7 @@ function renderComingSoonSlider(items, settings) {
             videoUrl.includes(".webm") ||
             videoUrl.includes(".ogg") ||
             videoUrl.startsWith("/assets/") ||
+            videoUrl.startsWith("/api/stream/drive") ||
             videoUrl.startsWith("blob:") ||
             videoUrl.includes("gtv-videos-bucket")
         );
@@ -1815,7 +1829,7 @@ function renderComingSoonSlider(items, settings) {
                 <div class="cs-video-wrapper">
                     <img class="cs-card-poster" src="${imageSrc}" alt="${escapeHtml(displayTitle)}" loading="lazy">
                     ${isDirectVideo ? `
-                        <video class="cs-card-video" src="${videoUrl}" playsinline preload="metadata" loop muted></video>
+                        <video class="cs-card-video" src="${resolvePreviewVideoUrl(videoUrl)}" playsinline preload="metadata" loop muted></video>
                         <button class="cs-unmute-btn" type="button" aria-label="Unmute preview">🔇</button>
                     ` : ''}
                 </div>
