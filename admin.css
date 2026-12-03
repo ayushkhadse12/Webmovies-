@@ -28,8 +28,17 @@ body {
 }
 
 .brand, .back-link { color: var(--text); text-decoration: none; }
-.brand { font: 800 25px Poppins, sans-serif; letter-spacing: -1.5px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 800 25px Poppins, sans-serif; letter-spacing: -1.5px; }
 .brand span { color: var(--red); }
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 14px rgba(255, 23, 68, 0.25);
+}
 .back-link { color: var(--muted); font-weight: 700; }
 .back-link:hover { color: var(--text); }
 
@@ -553,6 +562,9 @@ code { padding: 2px 5px; border-radius: 4px; background: rgba(255,255,255,.09); 
 }
 
 .login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font: 800 26px Poppins, sans-serif;
   letter-spacing: -1.5px;
   margin-bottom: 22px;

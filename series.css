@@ -56,6 +56,9 @@ body {
 
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
 
     color: #ffffff;
@@ -66,8 +69,18 @@ body {
 }
 
 
-.logo span {
+.logo .logo-text span {
     color: #ff1744;
+}
+
+.logo-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 4px 14px rgba(255, 23, 68, 0.25);
 }
 
 
@@ -496,6 +509,13 @@ main {
 
     .logo {
         font-size: 21px;
+        gap: 8px;
+    }
+
+    .logo-mark {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
     }
 
 

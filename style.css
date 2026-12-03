@@ -136,6 +136,9 @@ a {
 ========================================================= */
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 
   font-family: "Poppins", sans-serif;
 
@@ -153,6 +156,22 @@ a {
 
 .logo strong {
   color: var(--red);
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 14px rgba(255, 23, 68, 0.25);
+}
+
+.logo-mark.small {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
 }
 
 
@@ -1919,6 +1938,10 @@ HERO ARROWS
 }
 
 .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
   margin-bottom: 7px;
 
@@ -1959,6 +1982,13 @@ HERO ARROWS
 
   .logo {
       font-size: 20px;
+      gap: 8px;
+  }
+
+  .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
   }
 
   .main-nav {
@@ -2854,6 +2884,9 @@ HERO ARROWS
     border-bottom: 1px solid var(--border);
   }
   .sidebar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 1.3rem;
     color: var(--text);
     font-family: 'Poppins', sans-serif;

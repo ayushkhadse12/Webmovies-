@@ -93,6 +93,9 @@ body {
 ========================================================= */
 
 .player-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -110,6 +113,16 @@ body {
 
 .brand-movies {
     color: #ff1744;
+}
+
+.player-brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 10px rgba(255, 23, 68, 0.25);
 }
 
 
@@ -1025,8 +1038,15 @@ body {
         padding: 0 12px;
     }
 
+    .player-brand-mark {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+    }
+
     .player-brand {
         font-size: 16px;
+        gap: 6px;
         letter-spacing: 1px;
     }
 

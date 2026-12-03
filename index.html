@@ -9,8 +9,15 @@
       name="description"
       content="WebMovies - Your personal movies, web series and songs library."
     />
+    <meta name="theme-color" content="#07080b" />
 
     <title>WebMovies</title>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +27,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css?v=2.2" />
+    <link rel="stylesheet" href="style.css?v=2.3" />
   </head>
 
   <body>
@@ -31,6 +38,7 @@
     <header class="site-header">
       <div class="header-left">
         <a href="index.html" class="logo" id="logo">
+          <img src="/assets/icons/webmovies-logo.png" alt="WebMovies" class="logo-mark" />
           <span>web</span><strong>movies</strong>
         </a>
 
@@ -71,7 +79,7 @@
         </button>
 
         <button class="profile-button" id="profileButton">
-          <div class="profile-avatar small" id="headerAvatar">W</div>
+          <div class="profile-avatar small" id="headerAvatar">U</div>
 
           <span class="profile-name-header" id="headerProfileName"> User </span>
 
@@ -91,7 +99,10 @@
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
     <aside class="mobile-sidebar" id="mobileSidebar">
       <div class="sidebar-header">
-        <span class="sidebar-brand">web<strong>movies</strong></span>
+        <span class="sidebar-brand">
+          <img src="/assets/icons/webmovies-logo.png" alt="WebMovies" class="logo-mark small" />
+          <span>web<strong>movies</strong></span>
+        </span>
         <button class="sidebar-close" id="closeSidebarBtn">×</button>
       </div>
       <nav class="sidebar-nav">
@@ -395,7 +406,10 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-logo">web<strong>movies</strong></div>
+      <div class="footer-logo">
+        <img src="/assets/icons/webmovies-logo.png" alt="WebMovies" class="logo-mark small" />
+        <span>web<strong>movies</strong></span>
+      </div>
 
       <p>Your personal entertainment library.</p>
     </footer>

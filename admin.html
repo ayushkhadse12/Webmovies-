@@ -4,18 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#090a0e" />
     <title>WebMovies Admin</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="admin.css?v=1.1" />
   </head>
   <body>
 
     <!-- ── LOGIN GATE ─────────────────────────────────────────────── -->
     <div id="loginGate" class="login-gate">
       <div class="login-card">
-        <div class="login-brand"><span>web</span><strong>movies</strong></div>
+        <div class="login-brand">
+          <img src="/assets/icons/webmovies-logo.png" alt="WebMovies" class="brand-mark" />
+          <span>web</span><strong>movies</strong>
+        </div>
         <p class="login-eyebrow">ADMIN PANEL</p>
         <h1 class="login-title">Sign in</h1>
         <p class="login-sub">Enter authorized credentials to access management console.</p>
@@ -46,7 +55,10 @@
 
       <!-- Header -->
       <header class="admin-header">
-        <a href="index.html" class="brand"><span>web</span><strong>movies</strong></a>
+        <a href="index.html" class="brand">
+          <img src="/assets/icons/webmovies-logo.png" alt="WebMovies" class="brand-mark" />
+          <span>web</span><strong>movies</strong>
+        </a>
         <div class="header-right">
           <span class="admin-badge">Admin</span>
           <button id="logoutBtn" class="logout-btn">Sign out</button>
