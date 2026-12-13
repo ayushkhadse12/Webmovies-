@@ -572,7 +572,7 @@ async function handleRequest(req, res) {
     // Inject playbackAvailable based on media presence
     if (catalog.items) {
       catalog.items = catalog.items.map(item => {
-        const hasMedia = item.media && (item.media.streamUrl || item.media.filename || item.media.provider === "local");
+        const hasMedia = (item.media && (item.media.streamUrl || item.media.filename || item.media.provider === "local")) || Boolean(item.video);
         const hasEpisodes = item.episodeMedia && Object.keys(item.episodeMedia).length > 0;
         return { ...item, playbackAvailable: Boolean(hasMedia || hasEpisodes) };
       });
@@ -823,10 +823,14 @@ async function handleRequest(req, res) {
         if (body.video !== undefined) {
           const formattedVideo = formatStreamUrl(body.video);
           list[idx].video = formattedVideo;
-          // Also update media if it's a catalog item
-          if (list[idx].media && formattedVideo) {
-            list[idx].media.streamUrl = formattedVideo;
-            list[idx].media.downloadUrl = formattedVideo;
+          // Also create/update media if it's a catalog item (e.g. movies imported without media)
+          if (formattedVideo && list === catalog.items) {
+            list[idx].media = {
+              ...(list[idx].media || {}),
+              provider: "direct",
+              streamUrl: formattedVideo,
+              downloadUrl: formattedVideo
+            };
           }
         }
         if (body.seasonNumber && body.episodeNumber && body.episodeUrl) {
@@ -1274,8 +1278,10 @@ async function handleRequest(req, res) {
     const catalog = await readCatalog();
     let mediaObj = null;
     const item = (catalog.items || []).find((i) => i.id === mediaId);
-    if (item && item.media) {
-      mediaObj = item.media;
+    if (item && (item.media || item.video)) {
+      mediaObj = (item.media && (item.media.streamUrl || item.media.filename || item.media.provider === "local"))
+        ? item.media
+        : (item.video ? { provider: "direct", streamUrl: item.video, downloadUrl: item.video } : item.media);
     } else {
       for (const it of (catalog.items || [])) {
         for (const s of (it.seasons || [])) {
