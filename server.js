@@ -1166,8 +1166,10 @@ async function handleRequest(req, res) {
     }
 
     const abortController = new AbortController();
-    req.on("close", () => {
-      abortController.abort();
+    res.on("close", () => {
+      if (!res.writableEnded) {
+        abortController.abort();
+      }
     });
 
     try {
@@ -1175,13 +1177,26 @@ async function handleRequest(req, res) {
       const fetchHeaders = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
       };
-      if (req.headers.range) {
-        fetchHeaders["Range"] = req.headers.range;
-      }
 
-      // Drive returns HTML on HEAD requests, so probe with a 1-byte GET Range instead.
-      if (method === "HEAD" && !fetchHeaders["Range"]) {
+      // Google Drive returns the virus-scan HTML page on unbounded requests (no Range or bytes=0-).
+      // Capping every request to bounded 4MB chunks forces Drive to return 206 video/mp4 cleanly.
+      const DRIVE_CHUNK_SIZE = 4 * 1024 * 1024;
+      if (method === "HEAD") {
         fetchHeaders["Range"] = "bytes=0-0";
+      } else if (req.headers.range) {
+        const rm = req.headers.range.match(/bytes=(\d+)-(\d*)/i);
+        if (rm) {
+          const start = parseInt(rm[1], 10);
+          let end = rm[2] ? parseInt(rm[2], 10) : start + DRIVE_CHUNK_SIZE - 1;
+          if (end - start + 1 > DRIVE_CHUNK_SIZE) {
+            end = start + DRIVE_CHUNK_SIZE - 1;
+          }
+          fetchHeaders["Range"] = `bytes=${start}-${end}`;
+        } else {
+          fetchHeaders["Range"] = req.headers.range;
+        }
+      } else {
+        fetchHeaders["Range"] = `bytes=0-${DRIVE_CHUNK_SIZE - 1}`;
       }
 
       const driveRes = await fetch(confirmUrl, {
