@@ -1114,11 +1114,45 @@ videoPlayer.addEventListener(
    ERROR HANDLING
 ========================================================= */
 
+let driveFallbackUsed = false;
+
+function fallbackToDrivePreviewIfAvailable() {
+    if (driveFallbackUsed || !driveEmbedFrame) return false;
+    const src = (activePlayer && activePlayer.src) || playerData.video || "";
+    if (!src.includes("/api/stream/drive")) return false;
+    const driveId = getDriveFileId(src);
+    if (!driveId) return false;
+
+    driveFallbackUsed = true;
+    isDriveEmbed = true;
+    console.warn("WebMovies: Drive direct proxy failed (quota or format), falling back to Drive preview player.");
+
+    videoPlayer.style.display = "none";
+    secondaryVideoPlayer.style.display = "none";
+    if (videoContainer) videoContainer.classList.add("video-started");
+    if (videoPoster) videoPoster.style.display = "none";
+
+    driveEmbedFrame.src = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
+    driveEmbedFrame.style.cssText = "display:block; border:none; background:#000; position:absolute; top:0; left:0; width:100%; height:100%; z-index:10;";
+
+    const vc = document.getElementById("videoControls");
+    if (vc) vc.style.display = "none";
+    const vl = document.getElementById("videoLoader");
+    if (vl) vl.style.display = "none";
+    const cp = document.getElementById("centerPlayButton");
+    if (cp) cp.style.display = "none";
+    return true;
+}
+
 videoPlayer.addEventListener(
     "error",
     function () {
 
         hideLoader();
+
+        if (fallbackToDrivePreviewIfAvailable()) {
+            return;
+        }
 
         console.error(
             "WebMovies: Video could not be loaded."

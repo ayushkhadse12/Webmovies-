@@ -1179,8 +1179,13 @@ async function handleRequest(req, res) {
         fetchHeaders["Range"] = req.headers.range;
       }
 
+      // Drive returns HTML on HEAD requests, so probe with a 1-byte GET Range instead.
+      if (method === "HEAD" && !fetchHeaders["Range"]) {
+        fetchHeaders["Range"] = "bytes=0-0";
+      }
+
       const driveRes = await fetch(confirmUrl, {
-        method: method,
+        method: "GET",
         headers: fetchHeaders,
         redirect: "follow",
         signal: abortController.signal
@@ -1190,10 +1195,11 @@ async function handleRequest(req, res) {
 
       if (ct.includes("text/html")) {
         console.warn("Drive proxy: got HTML instead of video for id", fileId);
-        return sendJson(res, 502, { error: "Drive returned HTML instead of video. The file may not be publicly shared or may be too large." });
+        try { if (driveRes.body) await driveRes.body.cancel(); } catch (_) {}
+        return sendJson(res, 502, { error: "Drive returned HTML instead of video. The file may not be publicly shared or quota exceeded." });
       }
 
-      const status = driveRes.status === 206 ? 206 : 200;
+      const contentRange = driveRes.headers.get("content-range") || "";
       const respHeaders = {
         "Content-Type": (ct && !ct.includes("octet-stream")) ? ct : "video/mp4",
         "Content-Disposition": "inline",
@@ -1201,17 +1207,28 @@ async function handleRequest(req, res) {
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "public, max-age=3600",
       };
+
+      if (method === "HEAD") {
+        const totalMatch = contentRange.match(/\/(\d+)$/);
+        if (totalMatch) {
+          respHeaders["Content-Length"] = totalMatch[1];
+        } else if (driveRes.headers.get("content-length")) {
+          respHeaders["Content-Length"] = driveRes.headers.get("content-length");
+        }
+        try { if (driveRes.body) await driveRes.body.cancel(); } catch (_) {}
+        res.writeHead(200, respHeaders);
+        return res.end();
+      }
+
+      const status = driveRes.status === 206 ? 206 : 200;
       if (driveRes.headers.get("content-length")) {
         respHeaders["Content-Length"] = driveRes.headers.get("content-length");
       }
-      if (driveRes.headers.get("content-range")) {
-        respHeaders["Content-Range"] = driveRes.headers.get("content-range");
+      if (contentRange) {
+        respHeaders["Content-Range"] = contentRange;
       }
 
       res.writeHead(status, respHeaders);
-      if (method === "HEAD") {
-        return res.end();
-      }
 
       if (driveRes.body) {
         const nodeStream = Readable.fromWeb(driveRes.body);
